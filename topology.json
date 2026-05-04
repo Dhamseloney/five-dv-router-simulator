@@ -1,0 +1,47 @@
+{
+  "description": "Five-router distance-vector demo. Each router owns one directly connected IPv6-style /64 network and learns the others through neighbour advertisements.",
+  "routers": {
+    "M1": {
+      "port": 15000,
+      "networks": ["2001:db8:acad:m1::/64"],
+      "neighbours": {
+        "M2": { "port": 15001, "cost": 1 },
+        "M3": { "port": 15002, "cost": 3 }
+      }
+    },
+    "M2": {
+      "port": 15001,
+      "networks": ["2001:db8:acad:m2::/64"],
+      "neighbours": {
+        "M1": { "port": 15000, "cost": 1 },
+        "M3": { "port": 15002, "cost": 1 },
+        "M4": { "port": 15003, "cost": 4 }
+      }
+    },
+    "M3": {
+      "port": 15002,
+      "networks": ["2001:db8:acad:m3::/64"],
+      "neighbours": {
+        "M1": { "port": 15000, "cost": 3 },
+        "M2": { "port": 15001, "cost": 1 },
+        "M4": { "port": 15003, "cost": 1 }
+      }
+    },
+    "M4": {
+      "port": 15003,
+      "networks": ["2001:db8:acad:m4::/64"],
+      "neighbours": {
+        "M2": { "port": 15001, "cost": 4 },
+        "M3": { "port": 15002, "cost": 1 },
+        "M5": { "port": 15004,  "cost":1 }
+      }
+    },
+    "M5": {
+      "port": 15004,
+      "networks": ["2001:db8:acad:m5::/64"],
+      "neighbours": {
+        "D": { "port": 15003, "cost": 1 }
+      }
+    }
+  }
+}
